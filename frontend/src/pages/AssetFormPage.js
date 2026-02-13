@@ -142,7 +142,7 @@ const AssetFormPage = () => {
               <div>
                 <Label htmlFor="category">Categoria *</Label>
                 <Select 
-                  value={formData.category_id || ''} 
+                  value={formData.category_id} 
                   onValueChange={(value) => handleChange('category_id', value)}
                   required
                 >
@@ -150,6 +150,7 @@ const AssetFormPage = () => {
                     <SelectValue placeholder="Selecione uma categoria" />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="placeholder" disabled>Selecione uma categoria</SelectItem>
                     {categories.map((cat) => (
                       <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
                     ))}
