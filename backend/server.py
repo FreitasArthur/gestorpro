@@ -449,7 +449,7 @@ async def create_movement(data: MovementCreate, user_id: str = Depends(get_curre
     }
     
     await db.movements.insert_one(movement_doc)
-    return Movement(**{k: v for k, v in movement_doc.items() if k != 'user_id'})
+    return Movement(**movement_doc)
 
 @api_router.get('/movements', response_model=List[Movement])
 async def get_movements(user_id: str = Depends(get_current_user), limit: int = 100):
