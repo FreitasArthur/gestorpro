@@ -69,11 +69,17 @@ const AssetFormPage = () => {
     setLoading(true);
 
     try {
+      // Prepare data for API
+      const dataToSend = {
+        ...formData,
+        supplier_id: formData.supplier_id || null
+      };
+      
       if (isEdit) {
-        await updateAsset(id, formData);
+        await updateAsset(id, dataToSend);
         toast.success('Ativo atualizado com sucesso!');
       } else {
-        await createAsset(formData);
+        await createAsset(dataToSend);
         toast.success('Ativo criado com sucesso!');
       }
       navigate('/assets');
