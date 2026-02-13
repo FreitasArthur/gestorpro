@@ -316,7 +316,7 @@ async def create_asset(data: AssetCreate, user_id: str = Depends(get_current_use
     }
     await db.movements.insert_one(movement_doc)
     
-    return Asset(**{k: v for k, v in doc.items() if k != 'user_id'})
+    return Asset(**doc)
 
 @api_router.get('/assets', response_model=List[Asset])
 async def get_assets(user_id: str = Depends(get_current_user)):
