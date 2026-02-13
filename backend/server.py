@@ -523,6 +523,48 @@ async def get_dashboard_stats(user_id: str = Depends(get_current_user)):
         category_distribution=list(category_dist.values())
     )
 
+class CostAnalysis(BaseModel):
+    period: str  # month-year format
+    total_cost: float
+    asset_count: int
+    average_cost: float
+
+@api_router.get('/reports/cost-analysis', response_model=List[CostAnalysis])
+async def get_cost_analysis(user_id: str = Depends(get_current_user)):
+    assets = await db.assets.find({'user_id': user_id}).to_list(1000)
+    
+    # Group by acquisition month
+    monthly_costs = {}
+    for asset in assets:
+        acq_date = asset.get('acquisition_date')
+        if not acq_date:
+            continue
+        
+        try:
+            date_obj = datetime.fromisoformat(acq_date.replace('Z', '+00:00')) if isinstance(acq_date, str) else acq_date
+            period = date_obj.strftime('%Y-%m')
+            
+            if period not in monthly_costs:
+                monthly_costs[period] = {'total': 0, 'count': 0}
+            
+            monthly_costs[period]['total'] += asset.get('total_value', 0)
+            monthly_costs[period]['count'] += 1
+        except:
+            continue
+    
+    # Convert to response format
+    result = []
+    for period, data in sorted(monthly_costs.items()):
+        result.append(CostAnalysis(
+            period=period,
+            total_cost=data['total'],
+            asset_count=data['count'],
+            average_cost=data['total'] / data['count'] if data['count'] > 0 else 0
+        ))
+    
+    return result
+
+
 app.include_router(api_router)
 
 app.add_middleware(
