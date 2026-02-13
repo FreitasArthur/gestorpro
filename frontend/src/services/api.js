@@ -41,8 +41,16 @@ export const deleteSupplier = async (id) => {
 };
 
 // Assets
-export const getAssets = async () => {
-  const response = await axios.get(`${API}/assets`, { headers: getAuthHeader() });
+export const getAssets = async (filters = {}) => {
+  const params = new URLSearchParams();
+  if (filters.supplier_id) params.append('supplier_id', filters.supplier_id);
+  if (filters.date_from) params.append('date_from', filters.date_from);
+  if (filters.date_to) params.append('date_to', filters.date_to);
+  
+  const queryString = params.toString();
+  const url = queryString ? `${API}/assets?${queryString}` : `${API}/assets`;
+  
+  const response = await axios.get(url, { headers: getAuthHeader() });
   return response.data;
 };
 
