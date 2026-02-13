@@ -22,8 +22,8 @@ const AssetFormPage = () => {
   const [formData, setFormData] = useState({
     name: '',
     description: '',
-    category_id: '',
-    supplier_id: '',
+    category_id: undefined,
+    supplier_id: undefined,
     quantity: 0,
     unit_value: 0,
     location: '',
