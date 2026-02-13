@@ -34,12 +34,19 @@ const AssetsPage = () => {
 
   const loadData = async () => {
     try {
-      const [assetsData, categoriesData] = await Promise.all([
-        getAssets(),
-        getCategories()
+      const filters = {};
+      if (supplierFilter !== 'all') filters.supplier_id = supplierFilter;
+      if (dateFrom) filters.date_from = dateFrom;
+      if (dateTo) filters.date_to = dateTo;
+      
+      const [assetsData, categoriesData, suppliersData] = await Promise.all([
+        getAssets(filters),
+        getCategories(),
+        getSuppliers()
       ]);
       setAssets(assetsData);
       setCategories(categoriesData);
+      setSuppliers(suppliersData);
     } catch (error) {
       toast.error('Erro ao carregar ativos');
     } finally {
