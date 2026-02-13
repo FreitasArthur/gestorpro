@@ -66,13 +66,19 @@ const AssetFormPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (formData.category_id === 'placeholder') {
+      toast.error('Por favor, selecione uma categoria');
+      return;
+    }
+    
     setLoading(true);
 
     try {
       // Prepare data for API
       const dataToSend = {
         ...formData,
-        supplier_id: formData.supplier_id || null
+        supplier_id: formData.supplier_id === 'none' ? null : formData.supplier_id
       };
       
       if (isEdit) {
