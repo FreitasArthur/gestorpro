@@ -319,8 +319,25 @@ async def create_asset(data: AssetCreate, user_id: str = Depends(get_current_use
     return Asset(**doc)
 
 @api_router.get('/assets', response_model=List[Asset])
-async def get_assets(user_id: str = Depends(get_current_user)):
-    assets = await db.assets.find({'user_id': user_id}, {'_id': 0}).to_list(1000)
+async def get_assets(
+    user_id: str = Depends(get_current_user),
+    supplier_id: Optional[str] = None,
+    date_from: Optional[str] = None,
+    date_to: Optional[str] = None
+):
+    query = {'user_id': user_id}
+    
+    if supplier_id:
+        query['supplier_id'] = supplier_id
+    
+    if date_from or date_to:
+        query['acquisition_date'] = {}
+        if date_from:
+            query['acquisition_date']['$gte'] = date_from
+        if date_to:
+            query['acquisition_date']['$lte'] = date_to
+    
+    assets = await db.assets.find(query, {'_id': 0}).to_list(1000)
     return assets
 
 @api_router.get('/assets/{asset_id}', response_model=Asset)
