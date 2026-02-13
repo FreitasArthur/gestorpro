@@ -453,7 +453,7 @@ async def create_movement(data: MovementCreate, user_id: str = Depends(get_curre
 
 @api_router.get('/movements', response_model=List[Movement])
 async def get_movements(user_id: str = Depends(get_current_user), limit: int = 100):
-    movements = await db.movements.find({'user_id': user_id}, {'_id': 0, 'user_id': 0}).sort('created_at', -1).to_list(limit)
+    movements = await db.movements.find({'user_id': user_id}, {'_id': 0}).sort('created_at', -1).to_list(limit)
     return movements
 
 @api_router.get('/movements/asset/{asset_id}', response_model=List[Movement])
