@@ -154,8 +154,8 @@ const AssetFormPage = () => {
               <div>
                 <Label htmlFor="supplier">Fornecedor</Label>
                 <Select 
-                  value={formData.supplier_id} 
-                  onValueChange={(value) => handleChange('supplier_id', value)}
+                  value={formData.supplier_id || ''} 
+                  onValueChange={(value) => handleChange('supplier_id', value || undefined)}
                 >
                   <SelectTrigger data-testid="supplier-select" id="supplier">
                     <SelectValue placeholder="Selecione um fornecedor" />
