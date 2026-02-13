@@ -136,7 +136,7 @@ const AssetFormPage = () => {
               <div>
                 <Label htmlFor="category">Categoria *</Label>
                 <Select 
-                  value={formData.category_id} 
+                  value={formData.category_id || ''} 
                   onValueChange={(value) => handleChange('category_id', value)}
                   required
                 >
