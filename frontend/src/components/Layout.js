@@ -19,6 +19,7 @@ const Layout = () => {
     { to: '/assets', icon: Package, label: 'Ativos' },
     { to: '/scanner', icon: Camera, label: 'Scanner' },
     { to: '/movements', icon: Clock, label: 'Movimentações' },
+    { to: '/reports', icon: BarChart3, label: 'Relatórios' },
     { to: '/settings', icon: Settings, label: 'Configurações' },
   ];
 
