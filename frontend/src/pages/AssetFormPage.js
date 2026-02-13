@@ -233,14 +233,9 @@ const AssetFormPage = () => {
               </div>
 
               <div className="md:col-span-2">
-                <Label htmlFor="image_url">URL da Imagem</Label>
-                <Input
-                  data-testid="image-url-input"
-                  id="image_url"
-                  type="url"
+                <ImageUpload
                   value={formData.image_url}
-                  onChange={(e) => handleChange('image_url', e.target.value)}
-                  placeholder="https://exemplo.com/imagem.jpg"
+                  onChange={(url) => handleChange('image_url', url)}
                 />
               </div>
             </div>
