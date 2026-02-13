@@ -122,8 +122,8 @@ const AssetsPage = () => {
       {/* Filters */}
       <Card>
         <CardContent className="pt-6">
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1 relative">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="lg:col-span-2 relative">
               <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
               <Input
                 data-testid="search-input"
@@ -133,8 +133,9 @@ const AssetsPage = () => {
                 className="pl-10"
               />
             </div>
+            
             <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger data-testid="category-filter" className="w-full md:w-[200px]">
+              <SelectTrigger data-testid="category-filter">
                 <SelectValue placeholder="Todas categorias" />
               </SelectTrigger>
               <SelectContent>
@@ -144,7 +145,61 @@ const AssetsPage = () => {
                 ))}
               </SelectContent>
             </Select>
+            
+            <Select value={supplierFilter} onValueChange={setSupplierFilter}>
+              <SelectTrigger data-testid="supplier-filter">
+                <SelectValue placeholder="Todos fornecedores" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos fornecedores</SelectItem>
+                {suppliers.map((sup) => (
+                  <SelectItem key={sup.id} value={sup.id}>{sup.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            
+            <div className="flex gap-2">
+              <Input
+                data-testid="date-from-filter"
+                type="date"
+                value={dateFrom}
+                onChange={(e) => setDateFrom(e.target.value)}
+                placeholder="Data início"
+                className="flex-1"
+              />
+              <Input
+                data-testid="date-to-filter"
+                type="date"
+                value={dateTo}
+                onChange={(e) => setDateTo(e.target.value)}
+                placeholder="Data fim"
+                className="flex-1"
+              />
+            </div>
+            
+            {(supplierFilter !== 'all' || dateFrom || dateTo) && (
+              <Button 
+                variant="outline" 
+                onClick={() => {
+                  setSupplierFilter('all');
+                  setDateFrom('');
+                  setDateTo('');
+                  loadData();
+                }}
+                className="lg:col-span-1"
+              >
+                Limpar Filtros
+              </Button>
+            )}
           </div>
+          
+          {(supplierFilter !== 'all' || dateFrom || dateTo) && (
+            <div className="mt-4">
+              <Button onClick={loadData} className="w-full md:w-auto">
+                Aplicar Filtros
+              </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
 
