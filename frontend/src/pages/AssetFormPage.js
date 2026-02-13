@@ -50,8 +50,8 @@ const AssetFormPage = () => {
         setFormData({
           name: assetData.name || '',
           description: assetData.description || '',
-          category_id: assetData.category_id || undefined,
-          supplier_id: assetData.supplier_id || undefined,
+          category_id: assetData.category_id || 'placeholder',
+          supplier_id: assetData.supplier_id || 'none',
           quantity: assetData.quantity || 0,
           unit_value: assetData.unit_value || 0,
           location: assetData.location || '',
