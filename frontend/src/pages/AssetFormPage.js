@@ -160,14 +160,14 @@ const AssetFormPage = () => {
               <div>
                 <Label htmlFor="supplier">Fornecedor</Label>
                 <Select 
-                  value={formData.supplier_id || ''} 
-                  onValueChange={(value) => handleChange('supplier_id', value || undefined)}
+                  value={formData.supplier_id || 'none'} 
+                  onValueChange={(value) => handleChange('supplier_id', value === 'none' ? null : value)}
                 >
                   <SelectTrigger data-testid="supplier-select" id="supplier">
                     <SelectValue placeholder="Selecione um fornecedor" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Nenhum</SelectItem>
+                    <SelectItem value="none">Nenhum</SelectItem>
                     {suppliers.map((sup) => (
                       <SelectItem key={sup.id} value={sup.id}>{sup.name}</SelectItem>
                     ))}
