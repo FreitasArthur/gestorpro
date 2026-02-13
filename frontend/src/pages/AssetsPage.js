@@ -30,7 +30,7 @@ const AssetsPage = () => {
 
   useEffect(() => {
     filterAssets();
-  }, [searchTerm, categoryFilter, assets]);
+  }, [searchTerm, categoryFilter, supplierFilter, dateFrom, dateTo, assets]);
 
   const loadData = async () => {
     try {
