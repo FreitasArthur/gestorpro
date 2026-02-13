@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/ui/button';
-import { Package2, LayoutDashboard, Package, Camera, Clock, Settings, LogOut } from 'lucide-react';
+import { Package2, LayoutDashboard, Package, Camera, Clock, Settings, LogOut, BarChart3 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const Layout = () => {
