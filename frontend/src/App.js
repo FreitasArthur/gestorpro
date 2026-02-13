@@ -11,6 +11,7 @@ import AssetFormPage from './pages/AssetFormPage';
 import QRScannerPage from './pages/QRScannerPage';
 import MovementsPage from './pages/MovementsPage';
 import SettingsPage from './pages/SettingsPage';
+import ReportsPage from './pages/ReportsPage';
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
