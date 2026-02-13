@@ -466,7 +466,7 @@ async def get_asset_movements(asset_id: str, user_id: str = Depends(get_current_
 async def get_dashboard_stats(user_id: str = Depends(get_current_user)):
     assets = await db.assets.find({'user_id': user_id}).to_list(1000)
     categories = await db.categories.find({'user_id': user_id}).to_list(1000)
-    movements = await db.movements.find({'user_id': user_id}, {'_id': 0, 'user_id': 0}).sort('created_at', -1).limit(10).to_list(10)
+    movements = await db.movements.find({'user_id': user_id}, {'_id': 0}).sort('created_at', -1).limit(10).to_list(10)
     
     total_value = sum(asset.get('total_value', 0) for asset in assets)
     total_items = sum(asset.get('quantity', 0) for asset in assets)
