@@ -383,7 +383,7 @@ async def update_asset(asset_id: str, data: AssetCreate, user_id: str = Depends(
     
     await db.assets.update_one({'id': asset_id}, {'$set': update_doc})
     
-    updated_asset = await db.assets.find_one({'id': asset_id}, {'_id': 0, 'user_id': 0})
+    updated_asset = await db.assets.find_one({'id': asset_id}, {'_id': 0})
     return updated_asset
 
 @api_router.delete('/assets/{asset_id}')
