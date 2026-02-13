@@ -325,7 +325,7 @@ async def get_assets(user_id: str = Depends(get_current_user)):
 
 @api_router.get('/assets/{asset_id}', response_model=Asset)
 async def get_asset(asset_id: str, user_id: str = Depends(get_current_user)):
-    asset = await db.assets.find_one({'id': asset_id, 'user_id': user_id}, {'_id': 0, 'user_id': 0})
+    asset = await db.assets.find_one({'id': asset_id, 'user_id': user_id}, {'_id': 0})
     if not asset:
         raise HTTPException(status_code=404, detail='Ativo não encontrado')
     return asset
