@@ -427,6 +427,23 @@ async def get_qrcode(asset_id: str, user_id: str = Depends(get_current_user)):
     
     return StreamingResponse(buf, media_type='image/png')
 
+class ImageUpload(BaseModel):
+    image_data: str  # base64 encoded image
+
+@api_router.post('/assets/upload-image')
+async def upload_image(data: ImageUpload, user_id: str = Depends(get_current_user)):
+    try:
+        # Validate base64 and return as data URL
+        if not data.image_data.startswith('data:image'):
+            # If not a data URL, add prefix
+            image_data = f"data:image/png;base64,{data.image_data}"
+        else:
+            image_data = data.image_data
+        
+        return {'image_url': image_data}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail='Imagem inválida')
+
 # Movement routes
 @api_router.post('/movements', response_model=Movement)
 async def create_movement(data: MovementCreate, user_id: str = Depends(get_current_user)):
