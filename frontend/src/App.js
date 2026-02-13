@@ -66,6 +66,7 @@ function App() {
             <Route path="assets/:id/edit" element={<AssetFormPage />} />
             <Route path="scanner" element={<QRScannerPage />} />
             <Route path="movements" element={<MovementsPage />} />
+            <Route path="reports" element={<ReportsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Routes>
