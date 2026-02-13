@@ -320,7 +320,7 @@ async def create_asset(data: AssetCreate, user_id: str = Depends(get_current_use
 
 @api_router.get('/assets', response_model=List[Asset])
 async def get_assets(user_id: str = Depends(get_current_user)):
-    assets = await db.assets.find({'user_id': user_id}, {'_id': 0, 'user_id': 0}).to_list(1000)
+    assets = await db.assets.find({'user_id': user_id}, {'_id': 0}).to_list(1000)
     return assets
 
 @api_router.get('/assets/{asset_id}', response_model=Asset)
