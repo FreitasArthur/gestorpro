@@ -100,3 +100,13 @@ export const getDashboardStats = async () => {
   const response = await axios.get(`${API}/reports/dashboard`, { headers: getAuthHeader() });
   return response.data;
 };
+
+export const getCostAnalysis = async () => {
+  const response = await axios.get(`${API}/reports/cost-analysis`, { headers: getAuthHeader() });
+  return response.data;
+};
+
+export const uploadImage = async (imageData) => {
+  const response = await axios.post(`${API}/assets/upload-image`, { image_data: imageData }, { headers: getAuthHeader() });
+  return response.data;
+};
