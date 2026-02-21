@@ -1,40 +1,23 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
+import { useNavigate } from "react-router-dom";
 import { Label } from '../components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { toast } from 'sonner';
-import { Package2, Loader2 } from 'lucide-react';
+import { Package2 } from 'lucide-react';
 
 const AuthPage = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const [loading, setLoading] = useState(false);
-  const { login, register } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
 
-    try {
-      if (isLogin) {
-        await login(email, password);
-        toast.success('Login realizado com sucesso!');
-      } else {
-        await register(email, password, name);
-        toast.success('Conta criada com sucesso!');
-      }
-      navigate('/dashboard');
-    } catch (error) {
-      toast.error(error.response?.data?.detail || 'Erro ao processar requisição');
-    } finally {
-      setLoading(false);
-    }
+    // LOGIN 100% FAKE
+    navigate("/dashboard");
   };
 
   return (
@@ -46,16 +29,16 @@ const AuthPage = () => {
               <Package2 className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-50">ItemVault</h1>
+              <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-50">GestorPRO</h1>
               <p className="text-sm text-slate-600 dark:text-slate-400">Gerenciador de Ativos</p>
             </div>
           </div>
         </div>
 
-        <Card data-testid="auth-card">
+        <Card>
           <CardHeader>
-            <CardTitle data-testid="auth-title">{isLogin ? 'Entrar' : 'Criar Conta'}</CardTitle>
-            <CardDescription data-testid="auth-description">
+            <CardTitle>{isLogin ? 'Entrar' : 'Criar Conta'}</CardTitle>
+            <CardDescription>
               {isLogin ? 'Entre com suas credenciais' : 'Preencha os dados para criar sua conta'}
             </CardDescription>
           </CardHeader>
@@ -65,7 +48,6 @@ const AuthPage = () => {
                 <div className="space-y-2">
                   <Label htmlFor="name">Nome Completo</Label>
                   <Input
-                    data-testid="name-input"
                     id="name"
                     type="text"
                     placeholder="Seu nome"
@@ -79,7 +61,6 @@ const AuthPage = () => {
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
-                  data-testid="email-input"
                   id="email"
                   type="email"
                   placeholder="seu@email.com"
@@ -92,36 +73,21 @@ const AuthPage = () => {
               <div className="space-y-2">
                 <Label htmlFor="password">Senha</Label>
                 <Input
-                  data-testid="password-input"
                   id="password"
                   type="password"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  minLength={6}
                 />
               </div>
 
-              <Button 
-                data-testid="auth-submit-button"
-                type="submit" 
-                className="w-full" 
-                disabled={loading}
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Processando...
-                  </>
-                ) : (
-                  isLogin ? 'Entrar' : 'Criar Conta'
-                )}
+              <Button type="submit" className="w-full">
+                {isLogin ? 'Entrar' : 'Criar Conta'}
               </Button>
 
               <div className="text-center text-sm">
                 <button
-                  data-testid="toggle-auth-mode-button"
                   type="button"
                   onClick={() => setIsLogin(!isLogin)}
                   className="text-blue-600 hover:text-blue-700 font-medium"

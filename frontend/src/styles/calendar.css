@@ -1,0 +1,61 @@
+/* Reset base */
+.rdp-day {
+  border-radius: 8px !important; /* leve arredondado padrão */
+  transition: all 0.2s ease;
+}
+
+/* ========================= */
+/* DATA INICIAL SOZINHA      */
+/* ========================= */
+
+.rdp-day_selected:not(.rdp-day_range_start):not(.rdp-day_range_end) {
+  background-color: rgba(37, 99, 235, 0.30) !important;
+  border-radius: 12px !important;
+}
+
+/* ========================= */
+/* RANGE FINAL               */
+/* ========================= */
+
+.rdp-day_range_start {
+  background-color: rgba(37, 99, 235, 0.30) !important;
+  border-top-left-radius: 9999px !important;
+  border-bottom-left-radius: 9999px !important;
+}
+
+.rdp-day_range_middle {
+  background-color: rgba(37, 99, 235, 0.30) !important;
+  border-radius: 0 !important;
+}
+
+.rdp-day_range_end {
+  background-color: rgba(37, 99, 235, 0.30) !important;
+  border-top-right-radius: 9999px !important;
+  border-bottom-right-radius: 9999px !important;
+}
+
+/* ========================= */
+/* PREVIEW (ANTES DO 2º CLIQUE) */
+/* ========================= */
+
+.rdp-day_range_preview,
+.rdp-day_range_preview_middle {
+  background-color: rgba(37, 99, 235, 0.25) !important;
+}
+
+.rdp-day_range_preview_start {
+  background-color: rgba(37, 99, 235, 0.25) !important;
+  border-top-left-radius: 9999px !important;
+  border-bottom-left-radius: 9999px !important;
+}
+
+.rdp-day_range_preview_end {
+  background-color: rgba(37, 99, 235, 0.25) !important;
+  border-top-right-radius: 9999px !important;
+  border-bottom-right-radius: 9999px !important;
+}
+
+/* Hover individual */
+.rdp-day:hover {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+}

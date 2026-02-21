@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getCategories, createCategory, deleteCategory, getSuppliers, createSupplier, deleteSupplier } from '../services/api';
+//import { getCategories, createCategory, deleteCategory, getSuppliers, createSupplier, deleteSupplier } from '../services/api';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';

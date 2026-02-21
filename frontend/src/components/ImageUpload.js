@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 import { Label } from './ui/label';
 import { Upload, X, Image as ImageIcon } from 'lucide-react';
 import { toast } from 'sonner';
-import { uploadImage } from '../services/api';
+//import { uploadImage } from '../services/api';
 
 const ImageUpload = ({ value, onChange }) => {
   const [loading, setLoading] = useState(false);
